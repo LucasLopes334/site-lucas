@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Principal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sistema-container">
+        <h1><i class="fas fa-user-circle"></i> Bem-vindo, <span id="nomeUsuario"></span>!</h1>
+        <p>Esta é a área restrita do sistema. Você fez login com sucesso!</p>
+        <div class="pulse">
+            <a href="#" onclick="sair()" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Sair</a>
+        </div>
+    </div>
+
+    <script>
+        // Verificar se está logado
+        window.onload = function() {
+            const logado = sessionStorage.getItem('logado');
+            const usuario = sessionStorage.getItem('usuario');
+            
+            if (logado !== 'true' || !usuario) {
+                window.location.href = 'index.html';
+            } else {
+                document.getElementById('nomeUsuario').textContent = usuario;
+            }
+        };
+        
+        function sair() {
+            sessionStorage.removeItem('logado');
+            sessionStorage.removeItem('usuario');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
